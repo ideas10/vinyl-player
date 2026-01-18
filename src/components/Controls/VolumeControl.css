@@ -1,0 +1,129 @@
+/* Premium Volume Control */
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+}
+
+.volume-btn {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  filter: grayscale(0.3) brightness(1.1);
+}
+
+.volume-btn:hover {
+  transform: scale(1.15);
+  filter: none;
+  background: rgba(232, 169, 39, 0.1);
+}
+
+/* Volume slider - Custom styled */
+.volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 110px;
+  height: 6px;
+  background: var(--bg-surface);
+  border-radius: 3px;
+  outline: none;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.4),
+    0 1px 0 rgba(255, 255, 255, 0.05);
+  position: relative;
+}
+
+/* Track styling for webkit browsers */
+.volume-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: transparent;
+}
+
+/* Thumb styling for webkit browsers */
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background:
+    radial-gradient(circle at 35% 35%,
+      var(--accent-gold) 0%,
+      var(--accent-amber) 50%,
+      var(--accent-bronze) 100%
+    );
+  border: 2px solid rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  cursor: pointer;
+  margin-top: -6px;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.4),
+    0 0 10px rgba(232, 169, 39, 0.3),
+    inset 0 1px 2px rgba(255, 255, 255, 0.4);
+  transition: all 0.15s ease;
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.5),
+    0 0 16px rgba(232, 169, 39, 0.5),
+    inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+/* Firefox thumb styling */
+.volume-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background:
+    radial-gradient(circle at 35% 35%,
+      var(--accent-gold) 0%,
+      var(--accent-amber) 50%,
+      var(--accent-bronze) 100%
+    );
+  border: 2px solid rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.4),
+    0 0 10px rgba(232, 169, 39, 0.3),
+    inset 0 1px 2px rgba(255, 255, 255, 0.4);
+}
+
+/* Firefox track styling */
+.volume-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--bg-surface);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.4),
+    0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Focus state */
+.volume-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 3px var(--accent-gold),
+    0 2px 6px rgba(0, 0, 0, 0.4),
+    0 0 10px rgba(232, 169, 39, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .volume-control {
+    padding: 6px 12px;
+  }
+
+  .volume-slider {
+    width: 80px;
+  }
+
+  .volume-btn {
+    font-size: 18px;
+  }
+}

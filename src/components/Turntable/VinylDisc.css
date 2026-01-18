@@ -1,0 +1,265 @@
+/* Premium Vinyl Disc with Realistic Light Effects */
+.vinyl-disc {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  /* Deep black vinyl with subtle color variation */
+  background:
+    radial-gradient(
+      circle at center,
+      #0a0a0a 0%,
+      #050505 35%,
+      #080808 36%,
+      #030303 70%,
+      #0a0a0a 71%,
+      #050505 100%
+    );
+  box-shadow:
+    0 0 0 3px #1a1a1a,
+    0 15px 40px rgba(0, 0, 0, 0.6),
+    0 5px 15px rgba(0, 0, 0, 0.4),
+    inset 0 0 80px rgba(0, 0, 0, 0.9);
+  will-change: transform;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.vinyl-disc.spinning {
+  animation: spin-vinyl 1.8s linear infinite;
+}
+
+/* Slow down animation on hover for that premium feel */
+.vinyl-disc.spinning:hover {
+  animation-duration: 2.2s;
+}
+
+@keyframes spin-vinyl {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Vinyl grooves - more realistic with multiple layers */
+.vinyl-grooves {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/* Micro-grooves pattern */
+.vinyl-grooves::before {
+  content: '';
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(
+      circle at center,
+      transparent 0px,
+      transparent 1.5px,
+      rgba(30, 30, 30, 0.4) 1.5px,
+      rgba(30, 30, 30, 0.4) 2px,
+      transparent 2px,
+      transparent 3px
+    );
+  mask-image: radial-gradient(circle, black 45%, transparent 46%);
+  -webkit-mask-image: radial-gradient(circle, black 45%, transparent 46%);
+}
+
+.groove {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(50, 50, 50, 0.5);
+  background: transparent;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 1px rgba(255, 255, 255, 0.03),
+    0 0 1px rgba(0, 0, 0, 0.5);
+}
+
+.groove-1 {
+  inset: 14%;
+  border-width: 2px;
+  border-color: rgba(40, 40, 40, 0.6);
+}
+
+.groove-2 {
+  inset: 22%;
+  border-color: rgba(35, 35, 35, 0.5);
+}
+
+.groove-3 {
+  inset: 30%;
+  border-color: rgba(45, 45, 45, 0.4);
+}
+
+.groove-4 {
+  inset: 37%;
+  border-color: rgba(35, 35, 35, 0.3);
+}
+
+.groove-5 {
+  inset: 43%;
+  border-color: rgba(40, 40, 40, 0.2);
+}
+
+/* Center label - vintage record label design */
+.vinyl-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  /* Warm vintage label colors */
+  background:
+    radial-gradient(circle at 30% 30%, #c9a227 0%, #8b6914 40%, #6b4f10 100%);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.5),
+    0 0 0 2px rgba(0, 0, 0, 0.3),
+    inset 0 2px 6px rgba(255, 255, 255, 0.15),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Label texture overlay */
+.vinyl-label::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      transparent 5deg,
+      rgba(255, 255, 255, 0.02) 5deg,
+      rgba(255, 255, 255, 0.02) 10deg
+    );
+  pointer-events: none;
+}
+
+.label-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  filter: saturate(1.1) contrast(1.05);
+}
+
+.label-default {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* Center spindle hole */
+.label-hole {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 40% 40%, #1a1a1a, #000);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.1);
+  border: 1px solid #2a2a2a;
+}
+
+.label-text {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 0 10px rgba(255, 255, 255, 0.1);
+  text-transform: uppercase;
+}
+
+/* Realistic vinyl highlight - stage light reflection */
+.vinyl-highlight {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    /* Primary spotlight from top-left */
+    radial-gradient(
+      ellipse 50% 30% at 25% 20%,
+      rgba(255, 255, 255, 0.12) 0%,
+      transparent 60%
+    ),
+    /* Secondary fill light */
+    radial-gradient(
+      ellipse 40% 25% at 70% 75%,
+      rgba(255, 255, 255, 0.04) 0%,
+      transparent 50%
+    ),
+    /* Edge highlight */
+    conic-gradient(
+      from 180deg at 50% 50%,
+      transparent 0deg,
+      rgba(255, 255, 255, 0.02) 60deg,
+      transparent 120deg,
+      rgba(255, 255, 255, 0.015) 200deg,
+      transparent 280deg,
+      rgba(255, 255, 255, 0.01) 340deg,
+      transparent 360deg
+    );
+  pointer-events: none;
+}
+
+/* Rainbow iridescence effect on vinyl surface */
+.vinyl-disc::before {
+  content: '';
+  position: absolute;
+  inset: 15%;
+  border-radius: 50%;
+  background:
+    conic-gradient(
+      from 45deg,
+      transparent 0deg,
+      rgba(148, 0, 211, 0.03) 30deg,
+      rgba(75, 0, 130, 0.03) 60deg,
+      rgba(0, 0, 255, 0.02) 90deg,
+      rgba(0, 128, 0, 0.02) 120deg,
+      rgba(255, 255, 0, 0.02) 150deg,
+      rgba(255, 127, 0, 0.03) 180deg,
+      rgba(255, 0, 0, 0.02) 210deg,
+      transparent 240deg
+    );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.vinyl-disc.spinning::before {
+  opacity: 1;
+}
+
+/* Outer edge detail */
+.vinyl-disc::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  box-shadow:
+    inset 0 0 20px rgba(0, 0, 0, 0.5),
+    inset 0 0 3px rgba(255, 255, 255, 0.02);
+  pointer-events: none;
+}

@@ -1,0 +1,184 @@
+/* Vintage Amplifier Style Controls */
+.playback-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px;
+  position: relative;
+}
+
+/* Base button style - Vintage knob aesthetic */
+.control-btn {
+  background: linear-gradient(145deg, var(--bg-elevated), var(--bg-surface));
+  border: 2px solid var(--border-medium);
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  position: relative;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  transition: all 0.15s ease;
+}
+
+/* Knob ring effect */
+.control-btn::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  pointer-events: none;
+}
+
+/* Metal highlight */
+.control-btn::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 12px;
+  width: 40%;
+  height: 20%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.control-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--accent-bronze);
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.5),
+    0 3px 8px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(232, 169, 39, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.control-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.4),
+    inset 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.control-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Active state for shuffle/repeat */
+.control-btn.active {
+  background: linear-gradient(145deg, var(--bg-hover), var(--bg-elevated));
+  border-color: var(--accent-gold);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    0 0 16px rgba(232, 169, 39, 0.2),
+    inset 0 0 12px rgba(232, 169, 39, 0.1);
+}
+
+.control-btn.active::before {
+  border-color: rgba(232, 169, 39, 0.3);
+}
+
+/* Main play button - Larger, gold accent */
+.play-btn {
+  width: 72px;
+  height: 72px;
+  font-size: 26px;
+  background:
+    radial-gradient(circle at 35% 35%, var(--accent-gold), var(--accent-amber) 50%, var(--accent-bronze) 100%);
+  border: 3px solid var(--accent-bronze);
+  color: var(--bg-deep);
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.5),
+    0 3px 8px rgba(0, 0, 0, 0.3),
+    0 0 30px rgba(232, 169, 39, 0.2),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.play-btn::before {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.play-btn::after {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), transparent);
+}
+
+.play-btn:hover:not(:disabled) {
+  background:
+    radial-gradient(circle at 35% 35%, #f0b830, var(--accent-gold) 50%, var(--accent-amber) 100%);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.5),
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    0 0 40px rgba(232, 169, 39, 0.35),
+    inset 0 2px 4px rgba(255, 255, 255, 0.35);
+}
+
+.play-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(232, 169, 39, 0.2),
+    inset 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Side buttons styling */
+.shuffle-btn,
+.repeat-btn {
+  width: 46px;
+  height: 46px;
+  font-size: 16px;
+}
+
+.prev-btn,
+.next-btn {
+  width: 50px;
+  height: 50px;
+  font-size: 17px;
+}
+
+/* Filter emoji color in dark mode */
+.control-btn:not(.play-btn) {
+  filter: grayscale(0.2) brightness(1.1);
+}
+
+.control-btn.active:not(.play-btn) {
+  filter: none;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .playback-controls {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .control-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .play-btn {
+    width: 60px;
+    height: 60px;
+    font-size: 22px;
+  }
+
+  .shuffle-btn,
+  .repeat-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
+}
